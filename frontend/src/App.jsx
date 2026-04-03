@@ -1,6 +1,7 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import Login from './pages/Login';
+import Signup from './pages/Signup';
 import Dashboard from './pages/Dashboard';
 import Navbar from './components/Navbar';
 
@@ -16,7 +17,7 @@ function App() {
   const checkAuth = async () => {
     try {
       const response = await fetch('http://localhost:3000/api/auth/me', {
-        credentials: 'include', // Send cookies
+        credentials: 'include',
       });
 
       if (response.ok) {
@@ -57,19 +58,15 @@ function App() {
       <Routes>
         <Route
           path="/login"
-          element={
-            user ? <Navigate to="/dashboard" /> : <Login onLogin={setUser} />
-          }
+          element={user ? <Navigate to="/dashboard" /> : <Login onLogin={setUser} />}
+        />
+        <Route
+          path="/signup"
+          element={user ? <Navigate to="/dashboard" /> : <Signup onLogin={setUser} />}
         />
         <Route
           path="/dashboard"
-          element={
-            user ? (
-              <Dashboard user={user} />
-            ) : (
-              <Navigate to="/login" />
-            )
-          }
+          element={user ? <Dashboard user={user} /> : <Navigate to="/login" />}
         />
         <Route path="/" element={<Navigate to="/dashboard" />} />
       </Routes>

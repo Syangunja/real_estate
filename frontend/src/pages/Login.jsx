@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import './Login.css';
 
 function Login({ onLogin }) {
@@ -20,7 +20,7 @@ function Login({ onLogin }) {
         headers: {
           'Content-Type': 'application/json',
         },
-        credentials: 'include', // Important: receive httpOnly cookie
+        credentials: 'include',
         body: JSON.stringify({ email, password }),
       });
 
@@ -74,14 +74,14 @@ function Login({ onLogin }) {
             />
           </div>
 
-          <button
-            type="submit"
-            className="login-button"
-            disabled={loading}
-          >
+          <button type="submit" className="login-button" disabled={loading}>
             {loading ? 'Signing in...' : 'Sign In'}
           </button>
         </form>
+
+        <div className="login-footer">
+          <p>Don't have an account? <Link to="/signup">Sign up</Link></p>
+        </div>
       </div>
     </div>
   );

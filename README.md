@@ -79,6 +79,7 @@ real_estate_buyer-portal/
 │   │   │   └── Navbar.jsx
 │   │   ├── pages/
 │   │   │   ├── Login.jsx
+│   │   │   ├── Signup.jsx
 │   │   │   └── Dashboard.jsx
 │   │   ├── App.jsx
 │   │   └── main.jsx
@@ -119,6 +120,56 @@ real_estate_buyer-portal/
 | GET | `/api/favourites` | Yes | Get my favourites |
 | POST | `/api/favourites` | Yes | Add to favourites |
 | DELETE | `/api/favourites/:id` | Yes | Remove from favourites |
+
+---
+
+## Example Flows
+ 
+### Flow 1 — Sign Up and Explore
+ 
+1. Open **http://localhost:5173** in your browser
+2. You will be redirected to `/login`
+3. Click **"Don't have an account? Sign up"**
+4. Fill in your name, email, and password (min 6 characters) and click **Sign Up**
+5. You are automatically logged in and redirected to the dashboard
+6. Your name and email are displayed at the top of the dashboard
+ 
+---
+ 
+### Flow 2 — Add a Property to Favourites
+ 
+1. Log in and go to the dashboard
+2. In the input field, type a property ID (e.g., `prop_101`)
+3. Click **"Add to Favourites"**
+4. A success message appears and the property ID shows up in your favourites list
+5. Try adding the same property again — you will get an error: `Property is already in favourites`
+ 
+---
+ 
+### Flow 3 — Remove a Property from Favourites
+ 
+1. On the dashboard, find any property in your favourites list
+2. Click the **"Remove"** button next to it
+3. A success message appears and the property is removed from your list
+ 
+---
+ 
+### Flow 4 — Login with Existing Account
+ 
+1. Go to **http://localhost:5173/login**
+2. Enter your registered email and password
+3. Click **Sign In**
+4. You are redirected to the dashboard where your favourites are loaded automatically
+5. Your session persists for 7 days via a secure httpOnly cookie — refreshing the page keeps you logged in
+ 
+---
+ 
+### Flow 5 — Logout
+ 
+1. Click the **Logout** button in the navbar
+2. Your session cookie is cleared
+3. You are redirected back to the login page
+4. Trying to access `/dashboard` directly will redirect you to `/login`
 
 ---
 
